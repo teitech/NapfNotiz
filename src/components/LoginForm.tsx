@@ -3,12 +3,13 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { authClient } from "@/lib/auth-client";
+import { systemError } from "@/lib/auth-error";
 import { clearOffline } from "@/lib/offline-store";
 import { Field } from "./Field";
 
 export function LoginForm() {
   const t = useTranslations("auth");
-  const te = useTranslations("errors");
+  const tAll = useTranslations();
   const [step, setStep] = useState<"password" | "totp" | "backup">("password");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(true);
@@ -21,9 +22,9 @@ export function LoginForm() {
     setError("");
     try {
       const { error: e } = await fn();
-      if (e) setError(e.status === 429 ? te("rateLimit") : e.status >= 500 ? te("generic") : wrong);
+      if (e) { const key = systemError(e); setError(key ? tAll(key) : wrong); }
       else return ok();
-    } catch { setError(te("generic")); }
+    } catch { setError(tAll("errors.generic")); }
     setBusy(false);
   }
 

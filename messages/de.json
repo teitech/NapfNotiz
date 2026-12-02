@@ -12,7 +12,7 @@
     "email": "Bitte gib eine gültige E-Mail-Adresse ein.", "password": "Das Passwort braucht 12 bis 128 Zeichen.", "passwordMatch": "Die Passwörter stimmen nicht überein.",
     "photoSize": "Das Foto ist zu groß (höchstens 10 MB).", "photoFormat": "Dieses Bildformat wird nicht unterstützt. Bitte JPEG, PNG oder WebP verwenden.",
     "barcode": "Das ist kein gültiger Barcode. Bitte prüfe die Ziffern.", "barcodeTaken": "Dieser Barcode gehört schon zu: {food}", "gone": "Dieser Eintrag existiert nicht mehr.",
-    "generic": "Das hat nicht geklappt. Bitte versuche es noch einmal.", "rateLimit": "Zu viele Versuche. Bitte warte einen Moment."
+    "generic": "Das hat nicht geklappt. Bitte versuche es noch einmal.", "origin": "Die Adresse im Browser passt nicht zur eingestellten BASE_URL. Öffne NapfNotiz über diese Adresse oder passe BASE_URL an.", "originWarning": "Du hast NapfNotiz unter {actual} geöffnet, eingestellt ist BASE_URL={expected}. Anmelden funktioniert nur dort:", "rateLimit": "Zu viele Versuche. Bitte warte einen Moment."
   },
   "auth": {
     "login": "Anmelden", "email": "E-Mail", "password": "Passwort", "passwordRepeat": "Passwort wiederholen", "passwordHint": "Mindestens 12 Zeichen",

@@ -88,3 +88,13 @@ it("Die ausgelieferte Scanner-Datei passt zur Bibliothek", async () => {
   const { readFileSync } = await import("node:fs");
   expect(readFileSync("public/zxing/zxing_reader.wasm").equals(readFileSync("node_modules/zxing-wasm/dist/reader/zxing_reader.wasm"))).toBe(true);
 });
+
+it("BASE_URL wird wie im Browser geschrieben, Unbrauchbares abgelehnt", async () => {
+  const { env } = await import("@/lib/env");
+  const old = process.env.BASE_URL;
+  process.env.BASE_URL = "https://Napf.Example.de:443/pfad/";
+  expect(env.baseUrl()).toBe("https://napf.example.de");
+  process.env.BASE_URL = "napf.example.de";
+  expect(() => env.baseUrl()).toThrow("https://");
+  process.env.BASE_URL = old;
+});

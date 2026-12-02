@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { renderSVG } from "uqr";
 import { authClient } from "@/lib/auth-client";
+import { systemError } from "@/lib/auth-error";
 import { Field } from "./Field";
 import { Form } from "./Form";
 
@@ -24,7 +25,7 @@ export function TwoFactorSetup() {
     return (
       <Form submit={t("auth.twoStart")} action={async (_s, f) => {
         const { data: d, error } = await authClient.twoFactor.enable({ password: String(f.get("password")) });
-        if (error) return { error: t(error.status === 429 ? "errors.rateLimit" : "account.currentWrong") };
+        if (error) return { error: t(systemError(error) ?? "account.currentWrong") };
         const r = d as unknown as { totpURI: string; backupCodes: string[] };
         setData({ uri: r.totpURI, codes: r.backupCodes });
         return {};
@@ -42,7 +43,7 @@ export function TwoFactorSetup() {
       <BackupCodes codes={data.codes} />
       <Form submit={t("auth.confirm")} action={async (_s, f) => {
         const { error } = await authClient.twoFactor.verifyTotp({ code: String(f.get("otp")).replace(/\s/g, "") });
-        if (error) return { error: t(error.status === 429 ? "errors.rateLimit" : "auth.codeWrong") };
+        if (error) return { error: t(systemError(error) ?? "auth.codeWrong") };
         window.location.href = "/";
         return {};
       }}>

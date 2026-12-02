@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { CurrentUser } from "@/lib/guard";
+import { env } from "@/lib/env";
+import { OriginCheck } from "./OriginCheck";
 import { OfflineSync } from "./OfflineSync";
 import { ThemeToggle } from "./Client";
 
@@ -36,7 +38,7 @@ export async function AuthShell({ title, children }: { title: string; children: 
     <main className="mx-auto max-w-md px-4 py-10">
       <p className="text-center text-2xl font-bold">🥣 {t("appName")}</p>
       <p className="mb-6 text-center text-muted">{t("slogan")}</p>
-      <div className="card space-y-4"><h1>{title}</h1>{children}</div>
+      <div className="card space-y-4"><h1>{title}</h1><OriginCheck expected={env.baseUrl()} />{children}</div>
     </main>
   );
 }

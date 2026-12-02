@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { authClient } from "@/lib/auth-client";
+import { systemError } from "@/lib/auth-error";
 import { Field } from "./Field";
 import { Form } from "./Form";
 import { BackupCodes } from "./TwoFactorSetup";
@@ -35,7 +36,7 @@ export function ChangePassword() {
       const newPassword = String(f.get("new"));
       if (newPassword.length < 12 || newPassword.length > 128) return { error: t("errors.password") };
       const { error } = await authClient.changePassword({ currentPassword: String(f.get("current")), newPassword, revokeOtherSessions: true });
-      return error ? { error: t(error.status === 429 ? "errors.rateLimit" : "account.currentWrong") } : { ok: t("account.changed") };
+      return error ? { error: t(systemError(error) ?? "account.currentWrong") } : { ok: t("account.changed") };
     }}>
       <Field label={t("account.current")} name="current" type="password" autoComplete="current-password" required />
       <Field label={t("account.new")} name="new" type="password" autoComplete="new-password" minLength={12} maxLength={128} hint={t("auth.passwordHint")} required />
@@ -50,7 +51,7 @@ export function NewBackupCodes() {
   return (
     <Form submit={t("account.backupCreate")} buttonClass="btn btn-ghost" action={async (_s, f) => {
       const { data, error } = await authClient.twoFactor.generateBackupCodes({ password: String(f.get("pw")) });
-      if (error) return { error: t(error.status === 429 ? "errors.rateLimit" : "account.currentWrong") };
+      if (error) return { error: t(systemError(error) ?? "account.currentWrong") };
       setCodes(data.backupCodes);
       return {};
     }}><Field label={t("account.current")} name="pw" type="password" autoComplete="current-password" hint={t("account.backupText")} required /></Form>

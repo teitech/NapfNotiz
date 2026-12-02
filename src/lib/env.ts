@@ -24,7 +24,13 @@ export const env = {
     if (k.length < 32) throw new Error("SECRET_KEY ist zu kurz (mindestens 32 Zeichen, siehe .env.example).");
     return k;
   },
-  baseUrl: () => required("BASE_URL").replace(/\/+$/, ""),
+  /** Immer nur Protokoll, Host und Port, so wie der Browser sie meldet (klein geschrieben, ohne Pfad und Standardport). */
+  baseUrl: () => {
+    const raw = required("BASE_URL");
+    const url = URL.canParse(raw) ? new URL(raw) : null;
+    if (!url || !/^https?:$/.test(url.protocol)) throw new Error("BASE_URL muss mit https:// beginnen, z. B. https://napfnotiz.example.de");
+    return url.origin;
+  },
   trustedProxies: () => (process.env.TRUSTED_PROXIES ?? "").split(",").map((s) => s.trim()).filter(Boolean),
   timezone: () => process.env.TIMEZONE || "Europe/Berlin",
   setupToken: () => read("SETUP_TOKEN"),
