@@ -1,0 +1,11 @@
+.git
+.github
+.claude
+node_modules
+.next
+data
+backups
+.env*
+tests
+docs
+*.md

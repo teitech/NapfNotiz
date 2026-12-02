@@ -1,0 +1,42 @@
+# Privates Projekt (Vibe-Coding), Nutzung auf eigene Gefahr.
+# Start: cp .env.example .env, Pflichtwerte eintragen, dann: docker compose up -d
+services:
+  napfnotiz:
+    image: ${NN_IMAGE:-ghcr.io/teitech/napfnotiz:latest}
+    # build: .
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      # Nur lokal erreichbar. Läuft dein Reverse Proxy auf einem anderen Rechner: siehe docs/reverse-proxy.md
+      - "127.0.0.1:${NN_PORT:-3000}:3000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: napfnotiz
+      POSTGRES_DB: napfnotiz
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Bitte in der .env eintragen}
+    volumes:
+      - napfnotiz-db:/var/lib/postgresql/data
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "napfnotiz", "-d", "napfnotiz", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  napfnotiz-db:
+    name: ${NN_VOLUME:-napfnotiz-db}

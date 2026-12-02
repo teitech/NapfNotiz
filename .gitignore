@@ -1,0 +1,14 @@
+/node_modules
+/.next/
+/coverage
+.DS_Store
+*.pem
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+/data
+/backups
+# private Notizen
+/APP Idee - PetApp.md
+/.claude/
