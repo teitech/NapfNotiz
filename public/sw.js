@@ -1,5 +1,5 @@
 // Speichert nur die leere Offline-Seite und unveränderliche Programmdateien, niemals Seiten mit Nutzerdaten.
-const CACHE = "napfnotiz-v1";
+const CACHE = "napfnotiz-v2";
 const SHELL = ["/offline", "/zxing/zxing_reader.wasm", "/icons/icon-192.png"];
 
 async function precache() {

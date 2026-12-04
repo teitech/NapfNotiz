@@ -48,4 +48,5 @@ export const env = {
   },
   opffContact: () => process.env.OPFF_CONTACT || "",
   version: () => process.env.APP_VERSION || "dev",
+  gitSha: () => (process.env.GIT_SHA || "").slice(0, 7),
 };

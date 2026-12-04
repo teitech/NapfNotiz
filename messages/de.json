@@ -6,6 +6,7 @@
     "optional": "optional", "theme": "Design wechseln", "signOut": "Abmelden", "saved": "Gespeichert.", "confirmDelete": "Wirklich löschen? Das lässt sich nicht rückgängig machen.",
     "notFound": "Nicht gefunden", "notFoundText": "Diese Seite gibt es nicht oder nicht mehr.", "toHome": "Zur Startseite", "error": "Etwas ist schiefgelaufen", "errorText": "Bitte versuche es noch einmal.", "retry": "Erneut versuchen", "showPhoto": "Foto von {name}"
   },
+  "footer": { "version": "Version", "vibeCoder": "Vibe-Coder", "private": "Privates Projekt, Nutzung auf eigene Gefahr" },
   "nav": { "main": "Hauptnavigation", "home": "Start", "scan": "Scannen", "foods": "Futter", "pets": "Tiere", "account": "Konto", "admin": "Verwaltung" },
   "errors": {
     "required": "Bitte fülle alle Pflichtfelder aus.", "invalid": "Bitte prüfe deine Eingaben.", "date": "Bitte gib ein gültiges Datum ein.",

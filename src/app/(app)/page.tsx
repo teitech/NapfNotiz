@@ -18,7 +18,7 @@ export default async function Page() {
   return (
     <>
       <h1>{t("home.hello", { name: me.name })}</h1>
-      <Link href="/scan" className="btn w-full py-4 text-lg">📷 {t("home.scan")}</Link>
+      <Link href="/scan" className="btn btn-warm w-full py-4 text-lg">📷 {t("home.scan")}</Link>
       <section className="card">
         <h2>{t("home.due")}</h2>
         {due.length ? <DueList today={today} items={due.map((d) => ({ id: d.care.id, title: d.care.title, due: d.care.nextDue!, petId: d.pet.id, pet: d.pet.name }))} /> : <p className="text-muted">{t("home.dueNone")}</p>}

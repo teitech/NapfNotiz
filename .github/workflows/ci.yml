@@ -34,7 +34,7 @@ jobs:
     needs: test
     steps:
       - uses: actions/checkout@v7
-      - run: docker build -t napfnotiz:ci --build-arg APP_VERSION=ci .
+      - run: docker build -t napfnotiz:ci --build-arg APP_VERSION=ci --build-arg GIT_SHA=${{ github.sha }} .
       - name: Konfiguration schreiben
         run: |
           {
