@@ -11,7 +11,8 @@ export function getPool(): Pool {
   if (!g.__nnPool) {
     g.__nnPool = new Pool({ connectionString: env.databaseUrl(), max: 10 });
     // Ohne Handler würde ein Verbindungsabbruch im Leerlauf (z. B. Neustart von Postgres) den Prozess beenden.
-    g.__nnPool.on("error", (e) => console.error("Datenbankverbindung abgebrochen:", e.message));
+    // Der Pool verwirft die tote Verbindung und baut bei Bedarf eine neue auf; das ist kein Fehler.
+    g.__nnPool.on("error", (e) => console.warn("Datenbankverbindung im Leerlauf getrennt, wird neu aufgebaut:", e.message));
   }
   return g.__nnPool;
 }
