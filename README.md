@@ -9,7 +9,7 @@ NapfNotiz merkt sich, welches Tier welches Futter mag: Barcode scannen und sofor
 ## Funktionen
 
 - Barcode-Scan mit der Handykamera (EAN, UPC), Auswertung auf dem Gerät
-- Bewertung je Tier: mag es, geht so, mag es nicht, mit Notiz und Verlauf
+- Bewertung je Tier: lecker, essbar, eklig, mit Notiz und Verlauf
 - Mehrere Barcodes pro Sorte (Einzeldose, 6er-Pack)
 - Unbekannte Barcodes auf Wunsch bei [Open Pet Food Facts](https://world.openpetfoodfacts.org) nachschlagen (abschaltbar)
 - Hund, Katze, Kleintiere, Vögel und andere Tierarten
