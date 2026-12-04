@@ -8,7 +8,7 @@ import { NavLinks } from "./Client";
 
 export async function Shell({ user, children }: { user: CurrentUser; children: React.ReactNode }) {
   const t = await getTranslations();
-  const items = [["/", "🏠", "home"], ["/futter", "🥣", "foods"], ["/scan", "📷", "scan"], ["/tiere", "🐾", "pets"]] as const;
+  const items = [["/", "🏠", "home"], ["/futter", "🥣", "foods"], ["/scan", "📷", "scan"], ["/tiere", "paw", "pets"]] as const;
   const labels = Object.fromEntries(items.map(([, , key]) => [key, t(`nav.${key}`)]));
   return (
     <div className="mx-auto max-w-2xl px-4 pt-4 pb-28">
