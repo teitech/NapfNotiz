@@ -6,6 +6,16 @@
 
 NapfNotiz merkt sich, welches Tier welches Futter mag: Barcode scannen und sofort nachsehen, auch ohne Netz im Laden. Dazu erinnert es per E-Mail an Impfungen und Vorsorge. Gedacht für Homelabs und Familien, läuft mit Docker Compose.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/start.png" alt="Startseite mit anstehender Vorsorge" width="200">
+  <img src="docs/screenshots/scan.png" alt="Ergebnis nach dem Scannen: Bewertung je Tier" width="200">
+  <img src="docs/screenshots/futter-dunkel.png" alt="Futterliste im Dunkelmodus" width="200">
+  <img src="docs/screenshots/tier-dunkel.png" alt="Tier mit Vorsorge im Dunkelmodus" width="200">
+</p>
+<p align="center"><sub>Start · Scan-Ergebnis · Futterliste · Tier mit Vorsorge (mit erfundenen Demo-Daten)</sub></p>
+
 ## Funktionen
 
 - Barcode-Scan mit der Handykamera (EAN, UPC), Auswertung auf dem Gerät
