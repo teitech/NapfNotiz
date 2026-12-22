@@ -8,6 +8,8 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "no-referrer" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
   { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=(), payment=(), usb=()" },
   {
     key: "Content-Security-Policy",
@@ -22,6 +24,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  // next/image wird nicht benutzt. Damit antwortet auch /_next/image nicht (dort gab es DoS-Lücken).
+  images: { unoptimized: true },
   serverExternalPackages: ["pg", "sharp"],
   outputFileTracingIncludes: { "/*": ["./drizzle/**/*"] },
   // Der Container ist schreibgeschützt: kein Seiten-Cache auf die Platte

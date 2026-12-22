@@ -12,6 +12,7 @@ import * as schema from "@/db/schema";
 import { env } from "./env";
 import { mailConfigured, sendMail } from "./mail";
 import { mailT } from "./mail-text";
+import { forgetDevices } from "./trust";
 
 const DAY = 60 * 60 * 24;
 
@@ -31,6 +32,7 @@ function create() {
       maxPasswordLength: 128,
       resetPasswordTokenExpiresIn: 60 * 60,
       revokeSessionsOnPasswordReset: true,
+      onPasswordReset: async ({ user }) => void (await forgetDevices(user.id)),
       sendResetPassword: async ({ user, token }) => {
         if (!mailConfigured() || !(user as unknown as { active: boolean }).active) return;
         const t = mailT();
@@ -76,6 +78,12 @@ function create() {
       "/sign-in/social",
       "/send-verification-email",
       "/verify-email",
+      "/verify-password",
+      "/list-accounts",
+      "/account-info",
+      "/get-access-token",
+      "/refresh-token",
+      "/delete-user/callback",
     ],
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
@@ -84,6 +92,12 @@ function create() {
           const s = await getSessionFromCtx(ctx);
           if (!s?.user.twoFactorEnabled) throw new APIError("FORBIDDEN", { message: "2FA required" });
         }
+      }),
+      // Neues Passwort: Auch gemerkte Geräte verlangen wieder den zweiten Faktor.
+      after: createAuthMiddleware(async (ctx) => {
+        if (ctx.path !== "/change-password" || ctx.context.returned instanceof Error) return;
+        const userId = ctx.context.session?.user.id;
+        if (userId) await forgetDevices(userId);
       }),
     },
     databaseHooks: {

@@ -1,0 +1,19 @@
+# Meldet neue Versionen als Pull Request. Sicherheitsmeldungen zusätzlich in den Repo-Einstellungen aktivieren.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      klein:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: weekly }
+    ignore:
+      # Node bleibt auf der Hauptversion 22, ein Wechsel ist eine eigene Entscheidung
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
