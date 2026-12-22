@@ -2,9 +2,10 @@ import "server-only";
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import { and, eq, gt, isNull, sql } from "drizzle-orm";
 import { db, type Tx } from "@/db";
-import { account, invitations, passkey, session, twoFactor, user, verification, type Role } from "@/db/schema";
+import { account, invitations, passkey, session, twoFactor, user, type Role } from "@/db/schema";
 import { getAuth } from "./auth";
 import { env } from "./env";
+import { forgetDevices } from "./trust";
 
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 
@@ -87,7 +88,7 @@ export async function resetTwoFactor(userId: string) {
   await db.transaction(async (tx) => {
     await tx.delete(twoFactor).where(eq(twoFactor.userId, userId));
     await tx.delete(passkey).where(eq(passkey.userId, userId));
-    await tx.delete(verification).where(and(eq(verification.value, userId), sql`${verification.identifier} like 'trust-device-%'`));
+    await forgetDevices(userId, tx);
     await tx.delete(session).where(eq(session.userId, userId));
     await tx.update(user).set({ twoFactorEnabled: false }).where(eq(user.id, userId));
   });
@@ -104,7 +105,10 @@ export async function changeUser(id: string, change: { role?: Role; active?: boo
       if (change === "delete") await tx.delete(user).where(eq(user.id, id));
       else {
         await tx.update(user).set(change).where(eq(user.id, id));
-        if (change.active === false) await tx.delete(session).where(eq(session.userId, id));
+        if (change.active === false) {
+          await tx.delete(session).where(eq(session.userId, id));
+          await forgetDevices(id, tx);
+        }
       }
       const admins = await tx.select({ id: user.id }).from(user).where(and(eq(user.role, "admin"), eq(user.active, true)));
       if (!admins.length) throw new LastAdminError();

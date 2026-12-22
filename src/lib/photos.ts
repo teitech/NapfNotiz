@@ -4,6 +4,11 @@ import sharp from "sharp";
 import { db, type Tx } from "@/db";
 import { photos } from "@/db/schema";
 
+// Nur die drei erlaubten Formate überhaupt einlesen. Alle anderen Bildleser (SVG, TIFF, PDF …) bleiben aus,
+// damit Fehler darin nicht über einen Upload erreichbar sind.
+sharp.block({ operation: ["VipsForeignLoad"] });
+sharp.unblock({ operation: ["VipsForeignLoadJpegBuffer", "VipsForeignLoadPngBuffer", "VipsForeignLoadWebpBuffer"] });
+
 export const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
 export class PhotoError extends Error {}
 

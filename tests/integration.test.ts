@@ -60,7 +60,7 @@ describe.skipIf(!url)("gegen Postgres", async () => {
   });
 
   it("gesperrte Wege: Registrierung, 2FA abschalten, Profil ändern", async () => {
-    for (const p of ["/sign-up/email", "/two-factor/disable", "/update-user", "/delete-user", "/change-email"]) expect((await post(p, {})).status, p).toBe(404);
+    for (const p of ["/sign-up/email", "/two-factor/disable", "/update-user", "/delete-user", "/change-email", "/verify-password", "/refresh-token"]) expect((await post(p, {})).status, p).toBe(404);
   });
 
   it("Anmeldung, Passkey erst nach 2FA, Sperre wirkt", async () => {
@@ -90,6 +90,31 @@ describe.skipIf(!url)("gegen Postgres", async () => {
     expect((await post("/reset-password", { token, newPassword: "noch-ein-langes-passwort" })).status).toBe(200);
     expect((await post("/reset-password", { token, newPassword: "noch-ein-langes-passwort" })).status).toBe(400);
     expect((await post("/sign-in/email", { email: "admin@example.org", password: "noch-ein-langes-passwort" })).status).toBe(200);
+  });
+
+  it("neues Passwort und Sperre vergessen gemerkte Geräte", async () => {
+    const a = await admin();
+    const trust = () =>
+      db.insert(s.verification).values({ id: crypto.randomUUID(), identifier: `trust-device-${crypto.randomUUID()}`, value: a.id, expiresAt: new Date(Date.now() + 86400_000) });
+    const trusted = async () => (await db.select().from(s.verification)).filter((v) => v.identifier.startsWith("trust-device-")).length;
+    const login = await post("/sign-in/email", { email: "admin@example.org", password: PW });
+    const cookie = login.headers.getSetCookie().map((c) => c.split(";")[0]).join("; ");
+
+    await trust();
+    expect((await post("/change-password", { currentPassword: "falsch-falsch-falsch", newPassword: "noch-ein-langes-passwort" }, cookie)).status).toBe(400);
+    expect(await trusted()).toBe(1);
+    expect((await post("/change-password", { currentPassword: PW, newPassword: "noch-ein-langes-passwort" }, cookie)).status).toBe(200);
+    expect(await trusted()).toBe(0);
+
+    await trust();
+    const token = new URL(await acc.createResetLink(a.id)).searchParams.get("token");
+    expect((await post("/reset-password", { token, newPassword: "ein-drittes-langes-passwort" })).status).toBe(200);
+    expect(await trusted()).toBe(0);
+
+    await acc.createInvitation("zwei@example.org", "admin").then((l) => acc.acceptInvitation(l!.split("/").pop()!, { name: "Zwei", password: PW }));
+    await trust();
+    await acc.changeUser(a.id, { active: false });
+    expect(await trusted()).toBe(0);
   });
 
   async function seed() {
